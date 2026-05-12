@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mali Ventures 5 — Buy, Sell & Rent in Murang'a</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+        body { font-family:'Segoe UI',system-ui,sans-serif; background:#060810; color:#e2e8f0; line-height:1.6; }
+        
+        .topbar { background:#1e40af; color:white; text-align:center; padding:8px; font-size:0.85rem; font-weight:600; letter-spacing:0.3px; }
+        
+        nav { background:rgba(6,8,16,0.97); padding:14px 25px; position:sticky; top:0; z-index:100;
+              display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #1e40af; flex-wrap:wrap; gap:10px; }
+        nav .logo { color:#3b82f6; font-size:20px; font-weight:700; }
+        nav .logo span { color:#f59e0b; }
+        nav .links { display:flex; gap:15px; flex-wrap:wrap; }
+        nav .links a { color:#94a3b8; text-decoration:none; font-size:0.88rem; font-weight:500; transition:color 0.2s; }
+        nav .links a:hover { color:#3b82f6; }
+        nav .btn-nav { background:#25D366; color:white; padding:9px 18px; border-radius:25px; text-decoration:none; font-weight:700; font-size:0.88rem; white-space:nowrap; }
+        
+        .hero { background:linear-gradient(135deg,rgba(6,8,16,0.88),rgba(30,64,175,0.7)),url('images/product-8.jpeg') center/cover;
+                min-height:80vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:20px; }
+        .hero-content { max-width:700px; }
+        .hero h1 { font-size:2.8rem; color:white; margin-bottom:10px; line-height:1.2; }
+        .hero h1 span { color:#f59e0b; }
+        .hero p { font-size:1.15rem; color:#cbd5e1; margin-bottom:25px; }
+        .badge-row { margin:15px 0; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+        .badge { background:rgba(59,130,246,0.2); color:#93c5fd; padding:6px 14px; border-radius:20px; font-weight:600; font-size:0.85rem; border:1px solid rgba(59,130,246,0.3); }
+        .btn { display:inline-block; padding:15px 30px; border-radius:12px; text-decoration:none; font-weight:700; font-size:1.05rem; margin:8px; transition:all 0.3s; }
+        .btn-blue { background:#2563eb; color:white; }
+        .btn-blue:hover { background:#1d4ed8; transform:translateY(-3px); box-shadow:0 8px 25px rgba(37,99,235,0.3); }
+        .btn-green { background:#25D366; color:white; }
+        .btn-green:hover { background:#128C7E; transform:translateY(-3px); }
+        .btn-outline { background:transparent; color:white; border:2px solid white; }
+        .btn-outline:hover { background:white; color:#1e40af; }
+        
+        .trust-bar { background:#0f1119; padding:25px; text-align:center; border-top:1px solid #1e1e2e; border-bottom:1px solid #1e1e2e; }
+        .trust-stats { display:flex; justify-content:center; gap:50px; flex-wrap:wrap; }
+        .trust-stat h3 { color:#3b82f6; font-size:1.8rem; }
+        .trust-stat p { color:#94a3b8; font-size:0.8rem; }
+        
+        section { padding:65px 20px; max-width:1200px; margin:0 auto; }
+        section h2 { font-size:2rem; color:#3b82f6; text-align:center; margin-bottom:8px; }
+        section .subtitle { text-align:center; color:#94a3b8; margin-bottom:40px; font-size:1rem; }
+        
+        .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; }
+        .product-card { background:#0f1119; border-radius:14px; overflow:hidden; border:1px solid #1e1e2e; transition:all 0.3s; }
+        .product-card:hover { transform:translateY(-5px); border-color:#3b82f6; box-shadow:0 10px 30px rgba(37,99,235,0.1); }
+        .product-card img { width:100%; height:220px; object-fit:cover; display:block; }
+        .product-card .info { padding:15px; }
+        .product-card h3 { color:#e2e8f0; font-size:1rem; margin-bottom:4px; }
+        .product-card .cat { color:#3b82f6; font-size:0.75rem; font-weight:600; margin-bottom:8px; }
+        .product-card .price { color:#f59e0b; font-weight:700; font-size:1.1rem; }
+        .product-card .btn-sm { display:block; text-align:center; background:#25D366; color:white; padding:10px; text-decoration:none; border-radius:8px; font-weight:700; font-size:0.88rem; margin-top:10px; transition:background 0.2s; }
+        .product-card .btn-sm:hover { background:#128C7E; }
+        
+        .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:15px; }
+        .service-card { background:#0f1119; padding:25px; border-radius:14px; text-align:center; border:1px solid #1e1e2e; transition:all 0.3s; }
+        .service-card:hover { border-color:#3b82f6; transform:translateY(-3px); }
+        .service-card .icon { font-size:2.5rem; margin-bottom:10px; }
+        .service-card h4 { color:#e2e8f0; margin-bottom:5px; font-size:0.95rem; }
+        .service-card p { color:#94a3b8; font-size:0.78rem; }
+        
+        .how-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:25px; }
+        .step { text-align:center; }
+        .step .num { width:55px; height:55px; background:#2563eb; color:white; border-radius:50%; font-size:26px; font-weight:700; line-height:55px; margin:0 auto 18px; }
+        .step h4 { color:#e2e8f0; margin-bottom:8px; }
+        .step p { color:#94a3b8; font-size:0.88rem; }
+        
+        .cta { text-align:center; background:linear-gradient(135deg,#0f1119,#060810); padding:70px 20px; }
+        .cta h2 { margin-bottom:10px; }
+        
+        footer { background:#060810; padding:35px 20px; text-align:center; border-top:2px solid #1e1e2e; }
+        footer .brand { color:#3b82f6; font-weight:700; font-size:1.1rem; }
+        footer p, footer a { color:#64748b; font-size:0.88rem; text-decoration:none; }
+        footer a:hover { color:#3b82f6; }
+        
+        .wapp-float { position:fixed; bottom:25px; right:25px; background:#25D366; color:white; width:60px; height:60px; 
+                     border-radius:50%; text-align:center; line-height:60px; font-size:28px; z-index:999; 
+                     box-shadow:0 4px 20px rgba(37,211,102,0.4); animation:bounce 2s infinite; text-decoration:none; }
+        @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        
+        .order-form { background:#0f1119; padding:30px; border-radius:16px; max-width:500px; margin:0 auto; border:1px solid #1e1e2e; }
+        .order-form input, .order-form textarea { width:100%; padding:13px; margin-bottom:12px; background:#060810; border:1px solid #1e1e2e; border-radius:10px; color:#e2e8f0; font-size:0.95rem; font-family:inherit; }
+        .order-form button { width:100%; padding:15px; background:#2563eb; color:white; border:none; border-radius:10px; font-size:1.05rem; font-weight:700; cursor:pointer; }
+        .order-form .success { display:none; text-align:center; padding:20px; color:#22c55e; }
+        
+        @media(max-width:768px) {
+            .hero h1 { font-size:1.8rem; }
+            nav .links { display:none; }
+            .products-grid { grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:10px; }
+            .product-card img { height:160px; }
+            .product-card h3 { font-size:0.85rem; }
+            .trust-stats { gap:25px; }
+            .btn { padding:14px 24px; font-size:0.95rem; display:block; margin:8px auto; max-width:280px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">🟢 Open Mon-Sat, 8AM-8PM | 📍 Mugathe Building, Murang'a Town | 📱 0726 990 687</div>
+
+<nav>
+    <div class="logo">🏪 Mali <span>Ventures 5</span></div>
+    <div class="links">
+        <a href="#items">Items for Sale</a>
+        <a href="#services">Services</a>
+        <a href="#how">How It Works</a>
+        <a href="#order">Inquire</a>
+    </div>
+    <a href="https://wa.me/254726990687" class="btn-nav">💬 WhatsApp</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Buy, Sell & Rent <span>in Murang'a</span></h1>
+        <p>Second-hand items, houses, land, shops, and businesses — all in one trusted place. Quality items at affordable prices.</p>
+        <div class="badge-row">
+            <span class="badge">🏠 Houses for Rent</span>
+            <span class="badge">🏪 Shops Available</span>
+            <span class="badge">🌾 Land for Sale</span>
+            <span class="badge">📦 Second-Hand Items</span>
+            <span class="badge">🏢 Businesses for Sale</span>
+        </div><br>
+        <a href="#items" class="btn btn-blue">🛍️ Browse Items</a>
+        <a href="https://wa.me/254726990687" class="btn btn-green">💬 WhatsApp Us</a>
+        <a href="https://chat.whatsapp.com/L3fUg9IYqAT9YRwSLscAoZ" class="btn btn-outline">📱 Join WhatsApp Group</a>
+    </div>
+</section>
+
+<!-- Trust -->
+<div class="trust-bar">
+    <div class="trust-stats">
+        <div class="trust-stat"><h3>500+</h3><p>Happy Customers</p></div>
+        <div class="trust-stat"><h3>3+ Years</h3><p>In Business</p></div>
+        <div class="trust-stat"><h3>Murang'a</h3><p>Trusted Local</p></div>
+        <div class="trust-stat"><h3>6 Days</h3><p>Open Weekly</p></div>
+    </div>
+</div>
+
+<!-- Items for Sale -->
+<section id="items">
+    <h2>📦 Second-Hand Items Available</h2>
+    <p class="subtitle">All items are physically at our shop in Mugathe Building. Visit or WhatsApp to inquire.</p>
+    <div class="products-grid" id="productGrid"></div>
+    <p style="text-align:center;margin-top:25px;"><a href="https://wa.me/254726990687" class="btn btn-green">💬 Inquire About Any Item</a></p>
+</section>
+
+<!-- Services -->
+<section id="services" style="background:#0f1119;">
+    <h2>🛎️ Our Services</h2>
+    <p class="subtitle">We do more than just sell items. We help you find what you need.</p>
+    <div class="services-grid">
+        <div class="service-card"><div class="icon">🏠</div><h4>House Hunting</h4><p>Find vacant houses to rent in Murang'a</p></div>
+        <div class="service-card"><div class="icon">🏪</div><h4>Shop Hunting</h4><p>Business premises for rent</p></div>
+        <div class="service-card"><div class="icon">🌾</div><h4>Land Sales</h4><p>Buy or lease land plots</p></div>
+        <div class="service-card"><div class="icon">🏢</div><h4>Business for Sale</h4><p>Buy existing businesses</p></div>
+        <div class="service-card"><div class="icon">📦</div><h4>Second-Hand Items</h4><p>Furniture, electronics, more</p></div>
+        <div class="service-card"><div class="icon">🤝</div><h4>Sell Your Items</h4><p>List your items with us</p></div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section id="how">
+    <h2>📋 How It Works</h2>
+    <p class="subtitle">Simple process. Fast results.</p>
+    <div class="how-steps">
+        <div class="step"><div class="num">1</div><h4>Visit or Call</h4><p>Come to our shop at Mugathe Building or WhatsApp us</p></div>
+        <div class="step"><div class="num">2</div><h4>Tell Us What You Need</h4><p>Item, house, land, or business — we check availability</p></div>
+        <div class="step"><div class="num">3</div><h4>See It Yourself</h4><p>For houses/land, we take you to visit. Items are at the shop</p></div>
+        <div class="step"><div class="num">4</div><h4>Pay & Take</h4><p>Pay and collect your item, or sign your rental agreement</p></div>
+    </div>
+</section>
+
+<!-- Inquire Form -->
+<section id="order" style="background:#0f1119;">
+    <h2>📩 Inquire Now</h2>
+    <p class="subtitle">Send us a message and we'll get back to you fast.</p>
+    <div class="order-form" id="orderForm">
+        <input type="text" id="inqName" placeholder="Your Full Name *" required>
+        <input type="tel" id="inqPhone" placeholder="Phone Number (07XX XXX XXX) *" required>
+        <select id="inqNeed" style="width:100%;padding:13px;margin-bottom:12px;background:#060810;border:1px solid #1e1e2e;border-radius:10px;color:#e2e8f0;font-size:0.95rem;">
+            <option value="">What are you looking for?</option>
+            <option>Second-Hand Items (Furniture, Electronics, etc.)</option>
+            <option>House for Rent</option>
+            <option>Shop for Rent</option>
+            <option>Land for Sale or Lease</option>
+            <option>Business for Sale</option>
+            <option>I want to sell my items through you</option>
+            <option>Other (explain in message)</option>
+        </select>
+        <textarea id="inqMsg" placeholder="Describe what you need (size, budget, location, etc.) *" rows="3" required></textarea>
+        <button onclick="submitInquiry()">📩 Send Inquiry — We'll Contact You!</button>
+        <div class="success" id="inqSuccess"><h3>✅ Inquiry Sent!</h3><p>We'll get back to you shortly. You can also call 0726 990 687.</p></div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>📍 Visit Us Today</h2>
+    <p style="color:#94a3b8;margin-bottom:25px;">Mugathe Building (Kwa Wamitwe), near Ecclesia Flats, next to boda garage, Murang'a Town</p>
+    <a href="tel:0726990687" class="btn btn-blue">📞 Call: 0726 990 687</a>
+    <a href="https://wa.me/254726990687" class="btn btn-green">💬 WhatsApp: 0726 990 687</a>
+    <a href="https://chat.whatsapp.com/L3fUg9IYqAT9YRwSLscAoZ" class="btn btn-outline">📱 Join WhatsApp Group</a>
+</section>
+
+<footer>
+    <p class="brand">🏪 Mali Ventures 5</p>
+    <p>Buy, Sell & Rent in Murang'a Town</p>
+    <p>📍 Mugathe Building (Kwa Wamitwe) | 📱 0726 990 687 | 0737 526 269</p>
+    <p>🕒 Mon-Sat: 8AM-8PM | Sun: Closed</p>
+    <p style="margin-top:10px;">© 2026 Mali Ventures 5. Built by <a href="https://vinnius-portfolio-4bcd.vercel.app/">TechGlobal</a></p>
+</footer>
+
+<a href="https://wa.me/254726990687" class="wapp-float">💬</a>
+
+<script>
+// Load all 32 products
+const productGrid = document.getElementById('productGrid');
+const categories = ['Furniture','Electronics','Home Appliance','Clothing','Shoes','Kitchenware','Furniture','Electronics','Home Decor','Furniture','Electronics','Kitchenware','Furniture','Clothing','Shoes','Home Appliance','Furniture','Electronics','Kitchenware','Clothing','Shoes','Furniture','Electronics','Home Decor','Kitchenware','Clothing','Shoes','Furniture','Electronics','Home Appliance','Furniture','Kitchenware'];
+const prices = ['Ksh 1,500','Ksh 2,800','Ksh 3,200','Ksh 450','Ksh 1,200','Ksh 850','Ksh 2,100','Ksh 4,500','Ksh 1,800','Ksh 3,500','Ksh 6,000','Ksh 950','Ksh 2,400','Ksh 350','Ksh 1,100','Ksh 5,500','Ksh 1,900','Ksh 7,200','Ksh 1,300','Ksh 500','Ksh 1,800','Ksh 3,000','Ksh 2,500','Ksh 1,600','Ksh 750','Ksh 400','Ksh 1,400','Ksh 4,200','Ksh 8,000','Ksh 6,500','Ksh 2,200','Ksh 1,100'];
+
+for(let i=1; i<=32; i++) {
+    const cat = categories[i-1] || 'General';
+    const price = prices[i-1] || 'Ask for price';
+    productGrid.innerHTML += `
+        <div class="product-card">
+            <img src="images/product-${i}.jpeg" alt="${cat}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22><rect fill=%22%231e1e2e%22 width=%22300%22 height=%22200%22/><text fill=%22%2364748b%22 x=%22150%22 y=%22100%22 text-anchor=%22middle%22 font-size=%2214%22>Product ${i}</text></svg>'">
+            <div class="info">
+                <div class="cat">${cat}</div>
+                <h3>Quality ${cat} — Item #${i}</h3>
+                <div class="price">${price}</div>
+                <a href="https://wa.me/254726990687?text=Hello Mali Ventures! I'm interested in ${cat} Item #${i} (${price}). Is it still available?" class="btn-sm">💬 Inquire on WhatsApp</a>
+            </div>
+        </div>`;
+}
+
+function submitInquiry() {
+    const name = document.getElementById('inqName').value.trim();
+    const phone = document.getElementById('inqPhone').value.trim();
+    const need = document.getElementById('inqNeed').value;
+    const msg = document.getElementById('inqMsg').value.trim();
+    if(!name||!phone||!need||!msg) { alert('Please fill all fields.'); return; }
+    
+    const whatsappMsg = `Hello Mali Ventures!%0A%0A👤 Name: ${name}%0A📱 Phone: ${phone}%0A🔍 Looking for: ${need}%0A📝 Details: ${msg}%0A%0APlease contact me.`;
+    window.open('https://wa.me/254726990687?text='+whatsappMsg, '_blank');
+    
+    document.getElementById('orderForm').style.display='none';
+    document.getElementById('inqSuccess').style.display='block';
+    setTimeout(()=>{ document.getElementById('orderForm').style.display='block'; document.getElementById('inqSuccess').style.display='none'; }, 5000);
+}
+</script>
+
+</body>
+</html>
